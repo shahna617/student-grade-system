@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Grade Management System</h1>
+
+        <p>Enter student details and marks to calculate the grade.</p>
+
+        <form action="/calculate" method="POST">
+
+            <label>Student Name</label>
+            <input type="text" name="student_name" placeholder="Enter student name" required>
+
+            <label>Subject 1 Marks</label>
+            <input type="number" name="mark1" min="0" max="100" placeholder="Enter marks" required>
+
+            <label>Subject 2 Marks</label>
+            <input type="number" name="mark2" min="0" max="100" placeholder="Enter marks" required>
+
+            <label>Subject 3 Marks</label>
+            <input type="number" name="mark3" min="0" max="100" placeholder="Enter marks" required>
+
+            <button type="submit">Calculate Grade</button>
+
+        </form>
+
+
+{% if result %}
+    <div class="result">
+        <h2>Student Result</h2>
+
+        <p>Student Name: {{ result.name }}</p>
+        <p>Subject 1: {{ result.mark1 }}</p>
+        <p>Subject 2: {{ result.mark2 }}</p>
+        <p>Subject 3: {{ result.mark3 }}</p>
+
+        <hr>
+
+        <p>Total Marks: {{ result.total }}</p>
+        <p>Average Marks: {{ result.average }}</p>
+        <p>Grade: {{ result.grade }}</p>
+    </div>
+{% endif %}
+
+
+    </div>
+
+</body>
+</html>
